@@ -5,7 +5,7 @@ import Foundation
 public enum UpdateChecker {
     public struct Release: Equatable, Sendable { public var version: String; public var url: URL; public var notes: String }
 
-    public static let defaultFeed = "https://everyday.mandrusia.tech/version.json"
+    public static let defaultFeed = "https://everyday.mandrusia.com/version.json"
 
     /// True when `a` is a newer dotted version than `b` (1.10.0 > 1.9.2; missing parts count as 0).
     public static func isNewer(_ a: String, than b: String) -> Bool {
@@ -19,13 +19,13 @@ public enum UpdateChecker {
     }
 
     /// Parses `{ "version": "1.2.0", "url": "https://…", "notes": "…" }`. Only https links on the expected site are accepted.
-    public static func parse(_ data: Data, allowedHost: String = "everyday.mandrusia.tech") -> Release? {
+    public static func parse(_ data: Data, allowedHost: String = "everyday.mandrusia.com") -> Release? {
         guard let o = try? JSONSerialization.jsonObject(with: data) as? [String: Any], let v = o["version"] as? String, !v.isEmpty,
               let u = (o["url"] as? String).flatMap(URL.init(string:)), u.scheme == "https", let host = u.host, host == allowedHost || host.hasSuffix("." + allowedHost) || host == "github.com" else { return nil }
         return Release(version: v, url: u, notes: String((o["notes"] as? String ?? "").prefix(300)))
     }
 
-    public static func latest(feed: String = defaultFeed, allowedHost: String = "everyday.mandrusia.tech") async -> Release? {
+    public static func latest(feed: String = defaultFeed, allowedHost: String = "everyday.mandrusia.com") async -> Release? {
         guard let url = URL(string: feed), url.scheme == "https" || url.host == "localhost" else { return nil }
         var req = URLRequest(url: url, timeoutInterval: 10)
         req.setValue("everyday-update-check", forHTTPHeaderField: "User-Agent")

@@ -252,9 +252,9 @@ do {
     }
     do {
         check("version compare: 1.10.0 beats 1.9.2, equal is not newer, v-prefix and short forms work", UpdateChecker.isNewer("1.10.0", than: "1.9.2") && !UpdateChecker.isNewer("1.2.0", than: "1.2") && UpdateChecker.isNewer("v2", than: "1.9.9") && !UpdateChecker.isNewer("0.1.0", than: "0.1.0"))
-        let good = Data(#"{"version":"0.2.0","url":"https://everyday.mandrusia.tech/download","notes":"Snooze, VIP"}"#.utf8)
+        let good = Data(#"{"version":"0.2.0","url":"https://everyday.mandrusia.com/download","notes":"Snooze, VIP"}"#.utf8)
         check("update feed parses a valid release", UpdateChecker.parse(good)?.version == "0.2.0" && UpdateChecker.parse(good)?.notes == "Snooze, VIP")
-        check("update feed rejects http, other hosts and junk", UpdateChecker.parse(Data(#"{"version":"9","url":"http://everyday.mandrusia.tech/x"}"#.utf8)) == nil && UpdateChecker.parse(Data(#"{"version":"9","url":"https://evil.example/x"}"#.utf8)) == nil && UpdateChecker.parse(Data("nope".utf8)) == nil)
+        check("update feed rejects http, other hosts and junk", UpdateChecker.parse(Data(#"{"version":"9","url":"http://everyday.mandrusia.com/x"}"#.utf8)) == nil && UpdateChecker.parse(Data(#"{"version":"9","url":"https://evil.example/x"}"#.utf8)) == nil && UpdateChecker.parse(Data("nope".utf8)) == nil)
     }
     let ts = TaskStore(db: db)
     for i in 1...3 { ts.save(TaskItem(title: "t\(i)")) }

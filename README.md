@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://everyday.mandrusia.tech">
+  <a href="https://everyday.mandrusia.com">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.png">
       <img alt="everyday. Your mail, news and day, in order." src="docs/images/banner-light.png" width="100%">
@@ -10,11 +10,11 @@
 <p align="center">
   <a href="https://github.com/Mandrusian/everyday/releases/latest"><b>Download for Mac</b></a>
   &nbsp;·&nbsp;
-  <a href="https://everyday.mandrusia.tech">Website</a>
+  <a href="https://everyday.mandrusia.com">Website</a>
   &nbsp;·&nbsp;
   <a href="#build-it-yourself">Build it yourself</a>
   &nbsp;·&nbsp;
-  <a href="https://everyday.mandrusia.tech/privacy.html">Privacy</a>
+  <a href="https://everyday.mandrusia.com/privacy.html">Privacy</a>
 </p>
 
 <p align="center">

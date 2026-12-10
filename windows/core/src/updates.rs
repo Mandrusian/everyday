@@ -38,11 +38,11 @@ mod tests {
         assert!(is_newer("v2", "1.9.9")); assert!(!is_newer("0.1.0", "0.1.0"));
     }
     #[test] fn feed_parsing() {
-        let ok = r#"{"version":"0.2.0","url":"https://everyday.mandrusia.tech/download","notes":"Snooze, VIP"}"#;
-        let r = parse(ok, "everyday.mandrusia.tech").unwrap();
+        let ok = r#"{"version":"0.2.0","url":"https://everyday.mandrusia.com/download","notes":"Snooze, VIP"}"#;
+        let r = parse(ok, "everyday.mandrusia.com").unwrap();
         assert_eq!(r.version, "0.2.0"); assert_eq!(r.notes, "Snooze, VIP");
-        assert!(parse(r#"{"version":"9","url":"http://everyday.mandrusia.tech/x"}"#, "everyday.mandrusia.tech").is_none());
-        assert!(parse(r#"{"version":"9","url":"https://evil.example/x"}"#, "everyday.mandrusia.tech").is_none());
-        assert!(parse("nope", "everyday.mandrusia.tech").is_none());
+        assert!(parse(r#"{"version":"9","url":"http://everyday.mandrusia.com/x"}"#, "everyday.mandrusia.com").is_none());
+        assert!(parse(r#"{"version":"9","url":"https://evil.example/x"}"#, "everyday.mandrusia.com").is_none());
+        assert!(parse("nope", "everyday.mandrusia.com").is_none());
     }
 }
