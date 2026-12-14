@@ -55,7 +55,7 @@
   <tr>
     <td width="50%" valign="middle">
       <h3>A briefing, written each morning.</h3>
-      What needs you, the weather and the stories that matter, in a short note you can have read aloud. Press “That was me” and it leaves the briefing. Deadlines in your mail become tasks you accept or dismiss.
+      What needs you, the weather and the stories that matter, in a short note you can have read aloud. Press "That was me" and it leaves the briefing. Deadlines in your mail become tasks you accept or dismiss.
     </td>
     <td width="50%">
       <picture>
@@ -71,7 +71,7 @@
 - **Mail:** any IMAP account with an app password (Gmail, iCloud, Fastmail, Yahoo, custom), or the Gmail API with your own Google client. Automated mail from one sender is bundled. Snooze, VIP senders, a reviewed bulk-archive list, an unsubscribe helper that opens nothing until you approve, attachment Quick Look and a 10-second undo after sending.
 - **Briefing:** streamed as it's written, with highlights for skimming. Choose what it includes, which topics to hide, and standing instructions in your own words.
 - **News:** your sources, deduplicated and ranked by what you swipe, read and save. OPML import and export.
-- **Tasks:** quick add understands “pay rent friday 5pm high” and repeats like “every friday”. Suggestions come from your mail.
+- **Tasks:** quick add understands "pay rent friday 5pm high" and repeats like "every friday". Suggestions come from your mail.
 - **Assistant:** ask about your day. Answers cite the mail and stories they used.
 - **Voice:** natural speech through Gemini, cached on disk, or the best voice installed on your Mac.
 - **Bring your own AI:** Gemini (free tier), Claude, OpenAI, a local model, or none. The inbox, news and tasks still work without AI.
@@ -128,7 +128,7 @@ GOOGLE_CLIENT_ID=... GOOGLE_CLIENT_SECRET=... swift run EverydayChecks
 
 **Releasing:** `./Scripts/release.sh 0.2.0` runs the checks, builds the app, makes a `.dmg` with a SHA-256 file and bumps `site/version.json` for the in-app update notice. With `DEVELOPER_ID` set it also signs and notarizes.
 
-**Windows & Android:** a Windows port lives in `windows/` (a Rust core with its own tests and a native Slint desktop app; GitHub Actions builds the NSIS and MSI installers — see [WINDOWS.md](WINDOWS.md)). An Android Jetpack Compose app lives in `android/` using the shared Rust core; see [ANDROID.md](ANDROID.md).
+**Windows & Android:** a Windows port lives in `windows/` (a Rust core with its own tests and a native Slint desktop app; GitHub Actions builds the NSIS and MSI installers, see [WINDOWS.md](WINDOWS.md)). An Android Jetpack Compose app lives in `android/` using the shared Rust core; see [ANDROID.md](ANDROID.md).
 
 **Website:** the static site is in `site/`; see [site/README.md](site/README.md).
 
